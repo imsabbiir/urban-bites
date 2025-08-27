@@ -1,0 +1,160 @@
+@use '../../utils' as *;
+
+.expert-chef {
+
+    .swiper {
+        overflow: visible;
+    }
+
+    .container {
+        overflow: hidden;
+    }
+    
+    &__item {
+        text-align: center;
+        position: relative;
+        overflow-x: clip;
+        
+        &__media {
+            background: linear-gradient(0deg, rgba(13, 13, 13, 0.95) 0%, rgba(13, 13, 13, 0.95) 100%), #FFF;
+            height: 442px;
+
+            @media #{$xxs} {
+                height: 400px;
+            }
+            img {
+                margin-top: -38px;
+
+                @media #{$xxs} {
+                   max-width: 280px;
+                }
+            }
+        }
+
+        &__content {
+            background: #2D2929;
+            width: calc(100% - 60px);
+            overflow: hidden;
+            position: relative;
+            left: 30px;
+            top: -60px;
+            height: 120px;
+            padding: 31px 20px;
+            @extend %rr-transition-3;
+
+            @media #{$xs} {
+                padding: 30px 10px;
+            }
+
+            p {
+                @extend %rr-transition-3;
+            }
+
+            h6 {
+                margin-bottom: 7px;
+
+                &:hover {
+                      a {
+                        color: var(--rr-common-black);
+                      }
+                }
+            }
+        }
+
+        &__socail-media {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 26px;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            bottom: 0px;
+            left: 50%;
+            transform: translate(-50%, 50px);
+            opacity: 0;
+            @extend %rr-transition-3;
+
+            li {
+                i {
+                    color: var(--rr-common-white);
+                    @extend %rr-transition-3;
+                }
+                &:hover {
+                    i {
+                        color:  var(--rr-common-black);
+                    }
+                }
+            }
+
+        }
+
+        &:hover {
+            .expert-chef {
+
+                &__item {
+
+                    &__content {
+                        background-color: var(--rr-theme-primary);
+
+                        p {
+                            transform: translateY(100px);
+                            opacity: 0;
+                            z-index: -1;
+                        }
+                    }
+                    &__socail-media  {
+                        bottom: 0px;
+                        opacity: 1;
+                        transform: translate(-50%, -25px);
+                    }
+                }
+
+            }
+        }
+    }
+
+    &__slider-dot {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        justify-content: center;
+        padding: 0;
+        @media #{$xs} {
+           display: none;
+         }
+    
+        .swiper-pagination-bullet {
+             width: 24px;
+             height: 24px;
+             padding: 0;
+             opacity: 1;
+             display: flex;
+             overflow: hidden;
+             position: relative;
+             margin: 0 !important;
+             border-radius: 500px;
+             background: transparent;
+             border: 2px solid transparent;
+     
+             &:after {
+                 position: absolute;
+                 width: 8px;
+                 height: 8px;
+                 content: "";
+                 top: calc(50% - 4px);
+                 background: rgba(255, 255, 255, 0.30);
+                 border-radius: 500px;
+                 left: calc(50% - 4px);
+               }
+     
+               &-active {
+                 border-color: var(--rr-theme-secondary);
+     
+                 &::after {
+                     background-color: var(--rr-theme-secondary);
+                 }
+             }
+         }
+    }
+}

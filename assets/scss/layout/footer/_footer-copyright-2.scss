@@ -1,0 +1,72 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  6.3 footer-copyright
+/*----------------------------------------*/
+// Footer bottom style
+.footer-2 {
+
+
+	&__copyright {
+		p {
+			font-family: var( --rr-ff-body);
+			font-style: normal;
+			font-weight: 500;
+			font-size: 14px;
+			line-height: 23px;
+			color: var(--rr-heading-primary);
+			text-transform: uppercase;
+			@media #{$xs} {
+				font-size: 13px;
+			}
+
+			a {
+				&:hover {
+					color: var(--rr-theme-primary);
+				}
+			}
+		}
+
+        &__logo {
+            gap: 8px;
+            display: flex;
+            list-style: none;
+            align-items: center;
+
+            li {
+                height: 26px;
+                display: flex;
+                padding: 0px 7px;
+                align-items: center;
+                border: 1px solid rgba(5, 5, 5, 0.14);
+                a {
+                    img {
+                        width: 100%;
+                        height: 100%;
+                    }
+                }
+            }
+        }
+	}
+
+	&__bottom-wrapper {
+		position: relative;
+		z-index: 1;
+
+	}
+    &__bottom {
+        display: flex;
+        gap: 30px;
+        flex-wrap: wrap;
+        padding: 22px 0;
+        justify-content: space-between;
+        border-top: 1px solid rgba(5, 5, 5, 0.14);
+
+        @media #{$sm, $xs} {
+            align-items: center;
+            justify-content: center;
+        }
+    }
+}
+
+

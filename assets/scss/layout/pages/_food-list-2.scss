@@ -1,0 +1,161 @@
+@use '../../utils' as *;
+.food-list-2 {
+    position: relative;
+    height: 700px;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    @media #{$xl, $lg} {
+      height: 500px;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      opacity: 0.2;
+      background: #050611;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      top: 0;
+    }
+
+  &__item {
+      position: relative;
+      width: 480px;
+      @media #{$xxl, $xl, $lg} {
+        width: 100%;
+      }
+
+      &::before {
+          right: 0;
+          width: 1px;
+          top: -100%;
+          content: "";
+          z-index: 5;
+          height: 800px;
+          position: absolute;
+          transform: translate(0%, -50%);
+          opacity: 0.3;
+          background: #FFF;
+
+          @media #{$lg, $md, $sm, $xs} {
+            display: none;
+          }
+      }
+      &__content {
+          position: relative;
+          z-index: 9;
+          padding: 49.5px 56px;
+
+          @media #{$xl, $lg, $md, $sm, $xs} {
+            padding: 30px 24px;
+          }
+
+          @media #{$sm, $xs} {
+          padding: 40px 18px;
+          }
+
+          &::before {
+          content: "";
+          backdrop-filter: blur(40px);
+          background: rgba(8, 5, 33, 0.10);
+          width: 100%;
+          height: 0;
+          position: absolute;
+          bottom: 0;
+          z-index: -1;
+          left: 0;
+          @extend %rr-transition-3;
+          }
+
+          span {
+              display: block;
+              margin-bottom: 5px;
+          }
+      }
+
+
+      &:hover {
+          .food-list-2 {
+
+              &__item {
+
+                  &__content {
+                      
+                      &::before {
+                          height: 100%;
+                      }
+                  }
+              }
+          }
+      }
+  }
+}
+
+.page-wrapper {
+    margin: 0 auto;
+    text-align: center;
+  }
+  
+  .select-block {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: absolute;
+    bottom: 0;
+
+    @media #{ $lg, $md, $sm, $xs} {
+      flex-direction: column;
+    }
+
+    li {
+      &.active {
+        .food-list-2 {
+
+          &__item {
+
+              &__content {
+                  
+                  &::before {
+                      height: 100%;
+                  }
+              }
+          }
+      }
+      }
+    }
+  }
+  
+  .bg-block {
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: all 0.6s ease;
+    }
+  }
+  
+
+  .bg-block {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    height: 100%;
+    width: 100%;
+    opacity: 0;
+    filter: alpha(opacity=0);
+    transition: all 0.3s ease;
+    -ms-filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=0);
+  
+    &.active {
+      filter: alpha(opacity=100);
+      -ms-filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=100);
+      opacity: 1;
+    }
+  }
+  

@@ -1,0 +1,175 @@
+@use '../../utils' as *;
+
+.client-testimonial-2 {
+
+    &__space {
+        padding-top: 115px;
+        padding-bottom: 115px;
+        background: var(--rr-common-white);
+        box-shadow: 0px 1px 3px 0px rgba(8, 28, 21, 0.14);
+
+        @media #{$md} {
+            padding-top: 80px;
+            padding-bottom: 80px;
+        }
+        @media #{$sm,$xs} {
+            padding-top: 70px;
+            padding-bottom: 70px;
+        }
+    }
+
+    .container {
+        position: relative;
+    }
+
+    &__shape-1 {
+        position: absolute;
+        left: 68px;
+        top: -50px;
+    }
+    &__shape-2 {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        left: 50%;
+        top: 50%;
+    }
+    &__shape-3 {
+        position: absolute;
+        right: 40px;
+        bottom: 0px;
+    }
+
+    &__item {
+
+        &-rating {
+            gap: 2px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+            margin-top: 45px;
+            justify-content: center;
+            color: var(--rr-theme-primary);
+        }
+
+        p {
+            max-width: 701px;
+            margin-left: auto;
+            margin-right: auto;
+            font-size: 20px;
+            margin-bottom: 40px;
+
+            @media #{$xs} {
+                font-size: 18px;
+            }
+        }
+    }
+
+    &__slider {
+        position: relative;
+        &__arrow {
+          @media #{$xs, $sm, $md, $lg} {
+            justify-content: center;
+            display: flex;
+            gap: 10px;
+          }
+    
+          &-prev {
+            left: 0;
+          }
+          &-next {
+            right: 0;
+          }
+          &-prev, &-next {
+            width: 50px;
+            height: 50px;
+            z-index: 9;
+            position: absolute;
+            top: 50%;
+            transform: translate(0, -50%);
+            font-size: 14px;
+            border: 1px solid rgba(14, 20, 40, 0.10);
+    
+            @media #{$xs, $sm, $md} {
+              top: inherit;
+              margin-top: 30px;
+              display: none;
+              position: inherit;
+              @include transform(translate(0, 0));
+            }
+    
+            &:hover {
+                background: var(--rr-theme-primary);
+                color: var(--rr-common-white);
+            }
+          }
+        }
+    
+      }
+
+    .gallery {
+        width: 100%;
+        
+        &-slider {
+            width: 100%;
+            height: auto;
+    
+            .swiper-slide {
+                width: auto;
+                
+                img {
+                    display: block;
+                    width: auto;
+                    height: 100%;
+                    margin: 0 auto;
+                }
+            }
+        }
+        
+        &-thumbs {
+            width: 228px;
+            padding: 20px 0;
+            overflow: hidden;
+            margin-left: auto;
+            margin-right: auto;
+    
+            .swiper-slide {
+                text-align: center;
+                
+
+                .media {     
+                    width: 60px;
+                    height: 60px;
+                    display: flex; 
+                    position: relative;
+                    align-items: center;
+                    border-radius: 500px;
+                    justify-content: center;
+                    cursor: pointer;
+                    img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+    
+                    }
+                    &::before {
+                        content: "";
+                        width: 80px;
+                        height: 80px;
+                        position: absolute;
+                        border-radius: 500px;
+                        border: 1px solid transparent;
+                    }
+                }
+                &-active {
+                    .media {     
+                       
+                        &::before {
+                            border-color: var(--rr-theme-primary);
+                        }
+                    }
+                }
+                
+            }
+        }
+    }
+}

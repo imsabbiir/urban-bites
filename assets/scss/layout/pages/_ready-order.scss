@@ -1,0 +1,194 @@
+@use '../../utils' as *;
+.ready-order {
+    overflow-x: clip;
+
+    &__space {
+        background: linear-gradient(0deg, rgba(13, 13, 13, 0.95) 0%, rgba(13, 13, 13, 0.95) 100%), #FFF;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.30);
+
+        &-2 {
+            background-color: #F6F4F2;
+        }
+    }
+
+    .container {
+        position: relative;
+    }
+
+    &__top-shape {
+        position: absolute;
+        right: -205px;
+        @media #{$xl, $xxl} {
+            display: none;
+        }
+        @media #{$lg, $md} {
+            right: 0;
+        }
+
+        @media #{ $sm, $xs} {
+            display: none;
+        }
+    }
+    &__bottom-shape {
+        position: absolute;
+        right: -350px;
+        bottom: 0;
+        @media #{$xl, $xxl} {
+            display: none;
+        }
+        @media #{$lg, $md} {
+            right: 0;
+        }
+
+        @media #{ $sm, $xs} {
+            display: none;
+        }
+
+    }
+
+    &__media {
+        margin-left: 91px;
+
+        @media #{$xl, $lg, $md, $sm, $xs} {
+           margin-left: 0; 
+        }
+
+        @media #{$lg, $md, $sm, $xs} {
+            text-align: center;
+        }
+
+        @media #{$xs} {
+            padding-top: 30px;
+        }
+        .image-1 {
+            rotate: -10.8deg;
+
+            @media #{$xs} {
+                max-width: 150px;
+            }
+        }
+        .image-2 {
+            z-index: 1;
+            margin-top: -92px;
+            position: relative;
+            margin-left: -45px;
+
+            @media #{$xs} {
+                max-width: 150px;
+            }
+        }
+    }
+
+    &__content {
+
+        @media #{$lg, $md, $sm, $xs} {
+            padding: 50px 0;
+        }
+
+        p {
+            opacity: 0.8;
+            font-size: 15px;
+            margin-bottom: 45px;
+            color: var(--rr-common-white);
+        }
+        
+    }
+
+    &__btn-box {
+        gap: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+
+        .rr-btn-yellow {
+            background-color: var(--rr-theme-secondary);
+            color: #1D1D1D;
+            padding: 7.5px 28px;
+            
+            span {
+                background-color:var(--rr-theme-primary);
+            }
+            svg {
+                margin-right: 8px;
+            }
+
+            &:hover {
+                color: var(--rr-common-white);
+
+                svg [fill="#1D1D1D"] {
+                    fill: var(--rr-common-white);
+                }
+            }
+        }
+
+        .rr-btn-white {
+            background-color: var(--rr-common-white);
+            color: #1D1D1D;
+            padding: 7.5px 28px;
+            svg {
+                margin-right: 8px;
+            }
+
+            &:hover {
+                color: var(--rr-common-white);
+
+                svg [fill="#1D1D1D"] {
+                    fill: var(--rr-common-white);
+                }
+            }
+        }
+    }
+
+    &__bottom {
+        position: relative;
+        
+        &-text {
+            position: absolute;
+            left: -320px;
+            z-index: 9;
+            bottom: -11px;
+            @media #{$lg, $md, $sm, $xs} {
+                left: 0;
+            }
+
+            h2 {
+                color: rgba(255, 255, 255, 0.08);
+                font-size: 130px;
+                font-style: normal;
+                font-weight: 700;
+                line-height: 106px;
+                text-transform: uppercase;
+                
+                @media #{$lg} {
+                    font-size: 72px;
+                    line-height:84px;
+                }
+                @media #{$md} {
+                    font-size: 50px;
+                    line-height:52px;
+                }
+                @media #{$sm} {
+                    font-size: 40px;
+                    line-height:50px;
+                }
+                @media #{$xs} {
+                    font-size: 35px;
+                    line-height:44px;
+                }
+            }
+        }
+
+        &-media {
+            .raider {
+                position: absolute;
+                z-index: 9;
+                right: 0;
+                bottom: -3px;     
+                
+                @media #{$xs} {
+                    display: none;
+                }
+            }
+        }
+    }
+}

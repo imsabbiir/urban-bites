@@ -1,0 +1,42 @@
+@use '../../utils' as *;
+
+.error {
+
+  .container {
+    position: relative;
+  }
+
+  &__shape-1 {
+    position: absolute;
+    top: 87px;
+    left: -380px;
+  }
+
+  &__shape-2 {
+    position: absolute;
+    bottom: 80px;
+    right: -400px;
+  }
+
+  &__media {
+
+    img {
+      @media #{$md, $sm, $xs} {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+  }
+
+  &__content {
+    p {
+      opacity: 0.6;
+      @media #{$lg, $md, $sm, $xs} {
+        br {
+          display: none;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+@use '../../utils' as *;
+
+.happy-client {
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+    z-index: 1;
+    padding: 100px 0;
+
+    &::before{
+        content: "";
+        background: rgba(8, 5, 33, 0.50);
+        backdrop-filter: blur(5px);
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        position: absolute;
+        z-index: -1;
+    }
+
+    &__wrapper {
+        gap: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+
+        @media #{$xxs} {
+            flex-direction: column;
+        }
+    }
+
+    &__item {
+        text-align: center;
+
+        &-icon {
+
+        }
+
+        &-text {
+            h2 {
+                .odometer {
+                    font-size: 90px;
+                    font-family: var(--rr-ff-heading);
+                    line-height: 106px;
+                    font-weight: var(--rr-fw-bold);
+                }
+            }
+
+            p {
+                font-size: 18px;
+                font-weight: var(--rr-fw-medium);
+            }
+        }
+    }
+}

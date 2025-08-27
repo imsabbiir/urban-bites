@@ -1,0 +1,146 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  3.1 header-common
+/*----------------------------------------*/
+.header-3 {
+	padding: 0;
+    background: #F4F1EA;
+
+	&.rr-sticky {
+		background: #F4F1EA;
+	}
+
+    
+	.header {
+        &__hamburger {
+			.sidebar__toggle {
+				height: 100%;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+			}
+			.bar-icon {
+				width: 20px;
+				height: 20px;
+				span {
+					background-color: var(--rr-heading-primary);
+					height: 3px;
+                    @include border-radius(10px);
+
+                    &:nth-child(1) {
+                        margin-left: 5px;
+                        width: 15px;
+                    }
+                    &:nth-child(3) {
+                        margin-left: 9px;
+                        width: 11px;
+                    }
+				}
+			}
+		}
+
+        &__logo {
+            padding-right: 44px;
+            position: relative;
+
+            &::before {
+                width: 1px;
+                height: 100px;
+                content: "";
+                position: absolute;
+                top: -34px;
+                right: 0px;
+                bottom: 0;
+                background-color: rgba(255, 255, 255, 0.2);
+
+                @media #{$sm, $xs} {
+                    display: none;
+                }
+            }
+        }
+
+		&__right {
+			.rr-btn {
+				padding: 10.5px 30px;
+			}
+		}
+
+		&__action {
+			gap: 16px;
+
+			ul {
+				display: flex;
+				align-items: center;
+				list-style: none;
+				gap: 10px;
+				li {
+					width: 44px;
+					height: 44px;
+					display: flex;
+					align-items: center;
+					justify-content: center;
+					@include border-radius(500px);
+					border: 1.5px solid rgba(5, 5, 5, 0.16);
+
+					.cart {
+						position: relative;
+						margin-top: -6px;
+
+						span {
+							width: 20px;
+							height: 20px;
+							display: flex;
+							font-size: 12px;
+							line-height: 8px;
+							font-weight: 700;
+							align-items: center;
+							justify-content: center;
+							background-color: #AB162C;
+							color: var(--rr-common-white);
+							@include border-radius(500px);
+							position: absolute;
+							top: -15px;
+							right: -15px;
+						}
+
+                        svg [stroke="white"]{
+                            stroke: var(--rr-heading-primary);
+                        }
+					}
+
+                    svg [fill="white"] {
+                        fill: var(--rr-heading-primary);
+                    }
+
+					&:hover {
+						svg [fill="white"]{
+							fill: var(--rr-theme-secondary);
+						}
+						.cart {
+							svg [stroke="white"]{
+								stroke: var(--rr-theme-secondary);
+							}
+						}
+					}
+				}
+			}
+		}
+
+		&__main {
+
+			.main-menu {
+
+				ul {
+					 li {
+						 @media (max-width:1199px) {
+							 &:not(:nth-child(1)):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)) {
+								 display: none;
+							 }
+						 }
+					 }
+				}
+			}
+		}
+	}
+}

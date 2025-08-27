@@ -1,0 +1,42 @@
+@use '../../utils' as *;
+
+.choose-your-coffee {
+
+    &__wrapper {
+        gap: 30px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+
+        @media #{$sm, $xs} {
+            justify-content: center;
+        }
+    }
+
+    &__item {
+        text-align: center;
+
+        &-media {
+            margin-bottom: 37px;
+
+            @media #{$xs} {
+                margin-bottom: 15px;
+            }
+
+            img {
+
+            }
+        }
+
+        &-text {
+            h5 {
+                margin-bottom: 8px;
+            }
+
+            p {
+                color: rgb(0 0 0 / 80%)
+            }
+        }
+    }
+}

@@ -1,0 +1,222 @@
+@use '../../utils' as *;
+/*----------------------------------------*/
+/*  9.1 banner Style 1
+/*----------------------------------------*/
+
+.banner-3 {
+    @extend %rr-transition-3;
+    position: relative;
+    z-index: 1;
+
+    &__space {
+        padding-top: 106px;
+        padding-bottom: 140px;
+        background-color: #162D29;
+
+        @media #{$md} {
+            padding-top: 80px;
+            padding-bottom: 80px;
+        }
+        @media #{$sm,$xs} {
+            padding-top: 70px;
+            padding-bottom: 70px;
+        }
+    }
+
+    &__bg-shape {
+
+        img {
+            position: absolute;
+            top: -300px;
+            right: -339px;
+            opacity: 0.03;
+            background-size: cover;
+            z-index: -1;
+        }
+    }
+
+    .container {
+        position: relative;
+    }
+
+    &__shape-1 {
+        position: absolute;
+        left: -232px;
+        top: -30px;
+        filter: blur(2.5px);
+        z-index: -1;
+    }
+    &__shape-2 {
+        position: absolute;
+        left: 500px;
+        top: -80px;
+        filter: blur(3px);
+        z-index: -1;
+    }
+    &__shape-3 {
+        position: absolute;
+        left: 596px;
+        bottom: -100px;
+        filter: blur(2.5px) drop-shadow(21px 25px 38px rgba(0, 0, 0, 0.19));
+
+    }
+
+    &__content {
+        margin-top: 88px;
+        margin-right: -30px;
+
+        @media #{$lg, $md, $sm,$xs} {
+           margin-top: 0;
+           margin-right: 0;
+        }
+        
+        &-sub-title {
+            font-weight: 500;
+            text-transform: uppercase;
+            color: var(--rr-theme-secondary);
+            font-family: var(--rr-ff-body);
+            letter-spacing: 0.96px;
+            font-size: 16px;
+            line-height: 26px;
+            margin-bottom: 6px;
+            
+        }
+        
+        &-title {
+            font-size: 110px;
+            line-height: 106px;
+            text-transform: uppercase;
+            color: var(--rr-common-white);
+            margin-bottom: 20px;
+
+            @media #{$xl} {
+                font-size: 100px;
+                line-height: 100px;
+            }
+            @media #{$lg} {
+                font-size: 85px;
+                line-height: 95px;
+            }
+            @media #{$md} {
+                font-size: 65px;
+                line-height: 75px;
+            }
+            @media #{$sm} {
+                font-size: 45px;
+                line-height: 55px;
+            }
+            @media #{$xs} {
+                font-size: 40px;
+                line-height: 50px;
+            }
+
+            br {
+                @media #{$xs, $sm, $md, $lg, $xl} {
+                    display: none;
+                }
+            }
+        }
+
+        p {
+            font-size: 15px;
+        }
+
+    }
+
+    &__btn-box {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+
+        @media #{$sm, $xs} {
+            align-items: start;
+            flex-direction: column;
+        }
+
+        .line {
+            width: 160px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.24);
+        }
+
+        .rr-btn {
+            padding: 14.5px 41.5px;
+        }
+    }
+
+    &__socail-media {
+        list-style: none;
+        display: flex;
+        gap: 10px;
+
+        li {
+            a {
+                color: var(--rr-common-white);
+                font-style: normal;
+                font-weight: 500;
+                font-size: 16px;
+                width: 40px;
+                height: 40px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                @include border-radius(500px);
+                border: 1.5px solid rgba(255, 255, 255, 0.14);
+                position: relative;
+                overflow: hidden;
+    
+                @media #{$lg, $md, $xs, $sm} {
+                    width: 35px;
+                    height: 35px;
+                }
+                &::before {
+                    content: "";
+                    position: absolute;
+                    top: 100%;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: var(--rr-theme-primary);
+                    -webkit-transition: 0.5s;
+                    transition: 0.5s;
+                    z-index: -1;
+                    opacity: 0;
+                }
+    
+                &:hover {
+                    transform: translateY(-10px);
+    
+                    &::before {
+                        top: 0;
+                        opacity: 1;
+                    }
+                }
+            }
+        }
+    }
+
+    &__media {
+        img {
+            margin-left: 23px;
+
+            @media #{$xl} {
+                margin-left: 0;
+                margin-left: -50px;
+            }
+            @media #{$lg, $md, $sm,$xs} {
+                margin-left: 0;
+                margin-top: 60px;
+            }
+
+            @media #{$sm} {
+               max-width: 500px;
+            }
+
+            @media #{$xs} {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+    }
+}

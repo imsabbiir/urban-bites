@@ -1,0 +1,33 @@
+@use '../../utils' as *;
+.happay-customer {
+
+    &__wrapper {
+        background-color: var(--rr-common-white);
+        padding: 31px 60px;
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+
+        @media #{$xs} {
+            padding: 31px 20px;
+        }
+    }
+
+    &__item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+
+        &-text {
+            h6 {
+                font-size: 18px;
+            }
+
+            p {
+                opacity: 0.6;
+                text-transform: uppercase;
+            }
+        }
+    }
+}

@@ -1,0 +1,82 @@
+@use '../../utils' as *;
+
+.team {
+
+    .container {
+        position: relative;
+    }
+
+    &__shape-1 {
+        left: -445px;
+        position: absolute;
+        top: 170px;
+    }
+    &__shape-2 {
+        bottom: 0;
+        right: -253px;
+        position: absolute;
+    }
+    &__item {
+        margin-bottom: 30px;
+
+        &__media {
+            display: flex;
+            align-items: center; 
+            justify-content: center;
+
+            img {
+                @media #{ $xxs} {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    max-width: 280px;
+                }
+            }
+        }
+
+        &__content {
+            border-radius: 230px;
+            padding-top: 30px;
+            margin-top: -40px;
+            padding-bottom: 24px;
+            background: #FFF;
+            z-index: 1;
+            position: relative;
+            box-shadow: 0px 1px 3px 0px rgba(8, 28, 21, 0.14);
+
+            @media #{$xs} {
+                border-radius: 60px;
+            }
+
+            p {
+                color: var(--rr-theme-primary);
+                font-weight: 500;
+            }
+        }
+
+        &__socail-media {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 26px;
+            margin-top: 15px;
+            margin-bottom: 18px;
+            justify-content: center;
+            align-items: center;
+
+            li {
+                i {
+                    color:  var(--rr-common-black);
+                    @extend %rr-transition-3;
+                }
+                &:hover {
+                    i {
+                        color: var(--rr-theme-primary);
+                    }
+                }
+            }
+
+        }
+
+    }
+}

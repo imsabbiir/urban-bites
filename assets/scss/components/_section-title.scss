@@ -1,0 +1,79 @@
+@use "../utils" as *;
+
+/*----------------------------------------*/
+/*  2.6 sectiontitle
+/*----------------------------------------*/
+// Section subtitle 1
+.section {
+
+  &__title-wrapper {
+    position: relative;
+  }
+
+  &__subtitle {
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    margin-left: 20px;
+    border-right: 0;
+    border-left: 0;
+    padding: 3px 14px;
+    display: inline-flex;
+    position: relative;
+    font-weight: var(--rr-fw-medium);
+    background-color: rgb(25 25 25);
+
+    .left-shape {
+      top: 50%;
+      left: -10px;
+      position: absolute;
+      transform: translate(-50%, -50%);
+    }
+    .right-shape {
+      top: 50%;
+      right: -31px;
+      position: absolute;
+      transform: translate(-50%, -50%);
+    }
+
+
+    &-2 {
+      border: 1px solid rgba(5, 5, 5, 0.10);
+      background-color: rgba(5, 5, 5, 0.10);
+      border-right: 0;
+      border-left: 0;
+
+      &.subtitle-bg-gray {
+        background-color: #e6e6e6;
+      }
+    }
+
+    &-3 {
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    background-color: rgba(255, 255, 255, 0.10);
+    border-right: 0;
+    border-left: 0;
+    }
+  }
+
+  &__title-2 {
+    font-weight: var(--rr-fw-bold);
+  }
+
+}
+
+.title-animation {
+  overflow: hidden;
+}
+
+.section-2 {
+
+  &__subtitle {
+    display: block;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.96px;
+  }
+
+  &__title {
+    font-weight: var(--rr-fw-bold);
+  }
+}

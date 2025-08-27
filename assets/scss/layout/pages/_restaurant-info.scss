@@ -1,0 +1,151 @@
+@use '../../utils' as *;
+
+.restaurant-info {
+
+    &__space {
+        padding-top: 200px;
+        padding-bottom: 200px;
+
+        @media #{$lg} {
+            padding-top: 120px;
+            padding-bottom: 120px;
+        }
+        @media #{$md} {
+            padding-top: 80px;
+            padding-bottom: 80px;
+        }
+        @media #{$sm,$xs} {
+            padding-top: 70px;
+            padding-bottom: 70px;
+        }
+    }
+
+    &__media {
+        position: relative;
+        z-index: 1;
+        .image-2 {
+            margin-left: 200px;
+           margin-top: -423px;
+
+           @media #{$xs} {
+                margin-top: 30px;
+                margin-left: 0;
+            }
+        }
+
+
+        img {
+            
+            @media #{$xs} {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+
+
+    }
+
+    .container {
+        position: relative;
+    }
+
+    &__shape-1 {
+        position: absolute;
+        top: -138px;
+        right: 85px;
+        z-index: -1;
+        @media #{$sm, $xs} {
+            display: none;
+        }
+    }
+    &__shape-2 {
+        position: absolute;
+        bottom: -110px;
+        left: -174px;
+        z-index: -1;
+        @media #{$sm, $xs} {
+            display: none;
+        }
+    }
+    &__shape-3 {
+        position: absolute;
+        right: -185px;
+        top: -46px;
+
+        @media #{$sm, $xs} {
+            display: none;
+        }
+    }
+    &__shape-4 {
+        position: absolute;
+        right: -192px;
+        bottom: 0;
+        @media #{$sm, $xs} {
+            display: none;
+        }
+    }
+
+    &__content {
+        margin-left: 20px;
+        margin-top: 55px;
+    }
+
+    &__wrapper {
+        column-count: 2;
+
+        @media #{$sm, $xs} {
+            column-count: 1;
+        }
+    }
+
+    &__item {
+        background: #FFF;
+        box-shadow: 0px 1px 3px 0px rgba(8, 28, 21, 0.14);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 19px 24px;
+        position: relative;
+        margin-bottom: 20px;
+        height: 70px;
+
+        @media #{$xl,$lg, $md, $sm, $xs} {
+            gap: 8px;
+            padding: 17px 10px;
+        }
+        
+
+        &::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            width: 3px;
+            height: 0;
+            background-color: var(--rr-theme-primary);
+            @extend %rr-transition-3;
+        }
+
+        &-icon {
+
+        }
+
+        &-text {
+            h6 {
+
+                &:hover {
+                    a {
+                        color: var(--rr-theme-primary);   
+                    }
+                }
+            }
+        }
+
+        &:hover {
+
+            &::before {
+                height: 100%;
+            }
+        }
+    }
+}

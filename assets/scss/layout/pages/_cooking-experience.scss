@@ -1,0 +1,242 @@
+@use '../../utils' as *;
+
+.cooking-experience {
+
+    &__space {
+        padding-bottom: 180px;
+
+        @media #{$lg} {
+            padding-bottom: 50px;
+        }
+        @media #{$md} {
+            padding-bottom: 50px;
+        }
+        @media #{$sm,$xs} {
+            padding-bottom: 50px;
+        }
+    }
+
+    &__wrapper {
+        display: flex;
+        gap: 30px;
+        justify-content: center;
+
+        @media #{$lg, $md, $sm, $xs} {
+            flex-direction: column;
+        }
+    }
+
+    &__shape-1 {
+        position: absolute;
+        top: 60px;
+        left: 253px;
+        @media #{$lg, $md, $sm, $xs} {
+           display: none;
+        }
+    }
+    &__shape-2 {
+        position: absolute;
+        top: 45px;
+        right: 349px;
+        opacity: 0.2;
+
+        @media #{$sm, $xs} {
+            display: none;
+        }
+    }
+    &__shape-3 {
+        position: absolute;
+        top: 146px;
+        right: 150px;
+
+        @media #{$sm, $xs} {
+            display: none;
+        }
+    }
+    &__shape-4 {
+        position: absolute;
+        left: 76px;
+        bottom: 15px;
+
+        @media #{$sm, $xs} {
+            display: none;
+        }
+    }
+    &__shape-5 {
+        position: absolute;
+        left: 350px;
+        bottom: 105px;
+        opacity: 0.2;
+
+        @media #{$sm, $xs} {
+            display: none;
+        }
+    }
+    &__shape-6 {
+        position: absolute;
+        right: 31px;
+        top: 105px;
+
+        @media #{$sm, $xs} {
+            display: none;
+        }
+    }
+    &__shape-7 {
+        position: absolute;
+        right: 45px;
+        top: 222px;
+
+        @media #{$sm, $xs} {
+            display: none;
+        }
+    }
+
+    &__item {
+        background: linear-gradient(256deg, #E39307 -1.06%, #CF2B07 99.18%);
+        padding-top: 110px;
+        padding-bottom: 120px;
+        padding-left: 80px;
+        width: 100%;
+        position: relative;
+
+        @media #{$xs} {
+           padding-bottom: 50px;
+        }
+
+        @media #{$xl, $lg, $md, $sm, $xs} {
+            padding-left: 30px;
+            padding-top: 30px;
+        }
+
+        @media #{$lg, $md, $sm, $xs} {
+           margin-bottom: 120px;
+        }
+
+        @media #{$xs} {
+            margin-bottom: 30px;
+         }
+
+        &.cooking-experience__item-2 {
+            position: relative;
+            padding-top: 20px;
+            background: rgb(34,86,219);
+            background: linear-gradient(90deg, rgba(34,86,219,1) 0%, rgba(232,25,211,1) 100%);
+
+            .cooking-experience  {
+
+                &__item {
+                    &-text {
+                        rotate: -10deg;
+                        @media #{$xl, $lg, $md, $sm, $xs} {
+                            rotate: 0deg;
+                        }
+
+                        span {
+                            font-size: 14px;
+                            line-height: 25px;
+                            font-weight: var(--rr-fw-bold);
+                            font-family: var(--rr-ff-heading);
+                        }
+                        .title {
+                            margin-left: 300px;
+
+                            @media #{$xl, $lg, $md, $sm, $xs} {
+                                margin-left: 0;
+                            }
+                        }
+                    }
+                }
+            }
+
+        }
+
+        &-text {
+
+            h2 {
+                color: #FFF;
+                font-size: 70px;
+                font-weight: 700;
+                line-height: 80px;
+
+                @media #{$xl, $lg, $md, $sm, $xs} {
+                    font-size: 60px;
+                    line-height: 70px;
+                }
+
+                @media #{$md} {
+                    font-size: 50px;
+                    line-height:52px;
+                }
+                @media #{$sm} {
+                    font-size: 40px;
+                    line-height:50px;
+                }
+                @media #{$xs} {
+                    font-size: 30px;
+                    line-height:40px;
+                }
+
+                span {
+                    font-weight: 400;
+                    position: relative;
+                    z-index: 1;
+                    margin-left: 35px;
+                    
+                    
+                    &::before {
+                        background-color: rgba(255, 255, 255, 0.20);
+                        clip-path: polygon(92% 0, 100% 50%, 92% 100%, 0% 100%, 0 41%, 0% 0%);
+                        content: "";
+                        width: calc(100% + 160px);
+                        height: 62px;
+                        position: absolute;
+                        left: -115px;
+                        top: 50%;
+                        transform: translate(0%, -50%);
+                        z-index: -1;
+
+                        @media #{$xs} {
+                            width: calc(100% + 145px);
+                            height: 45px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    &__media {
+
+        @media #{$xs} {
+            margin-top: 50px;
+        }
+        .left-img {
+            position: absolute;
+            bottom: -98px;
+            right: 27px;
+
+            @media #{$xs} {
+                position: inherit;
+            }
+        }
+
+        .right-img {
+            bottom: -67px;
+            right: 74px;
+            position: absolute;
+
+            @media #{$xs} {
+                position: inherit;
+            }
+        }
+
+        .bg-shape {
+            position: absolute;
+            right: 66px;
+            bottom: -92px;
+
+            @media #{$xs} {
+            display: none;
+            }
+        }
+    }
+}

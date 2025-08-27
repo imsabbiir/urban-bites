@@ -1,0 +1,88 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  6.3 -3-copyright
+/*----------------------------------------*/
+// -3 bottom style
+.footer-3 {
+
+
+	&__copyright {
+		p {
+			font-family: var( --rr-ff-body);
+			font-style: normal;
+			font-weight: 500;
+			font-size: 14px;
+			line-height: 23px;
+			color: var(--rr-common-white);
+			text-transform: uppercase;
+			@media #{$xs} {
+				font-size: 13px;
+			}
+
+			a {
+				&:hover {
+					color: var(--rr-theme-secondary);
+				}
+			}
+		}
+	}
+
+	&__copyright-menu {
+		ul {
+			@include flexbox;
+			gap: 20px 20px;
+			justify-content: end;
+			@media #{$xs, $sm, $md} {
+				gap: 20px 20px;
+				flex-wrap: wrap;
+				margin-top: 10px;
+				justify-content: center;
+			}
+
+			li {
+				list-style: none;
+				
+				
+				position: relative;
+
+				&:not(:last-child) {
+					&::before {
+						content: "";
+						width: 1.5px;
+						right: -10px;
+						height: 14px;
+						background-color: var(--rr-common-white);
+						position: absolute;
+						transform: translate(0px, 50%);
+					}
+				}
+				a {
+					font-family: var( --rr-ff-body);
+					font-style: normal;
+					font-weight: 400;
+					font-size: 14px;
+					line-height: 23px;
+					color: var(--rr-common-white);
+					text-transform: uppercase;
+					@media #{$xs} {
+						font-size: 13px;
+					}
+
+					&:hover {
+						color: var(--rr-theme-secondary);
+					}
+				}
+			}
+		}
+	}
+
+	&__bottom-wrapper {
+		padding: 24px 0 20px;
+		background: #2D423E;
+		position: relative;
+		z-index: 1;
+	}
+}
+
+
